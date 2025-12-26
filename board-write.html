@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포트폴리오 작성 - AI바이브웹</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1><a href="index.html" class="logo">AI바이브웹</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html#intro">소개</a></li>
+                    <li><a href="index.html#curriculum">커리큘럼</a></li>
+                    <li><a href="index.html#tech-stack">기술스택</a></li>
+                    <li><a href="index.html#benefits">기대효과</a></li>
+                    <li><a href="board.html">커뮤니티</a></li>
+                </ul>
+            </nav>
+            <div class="auth-section" id="authSection">
+                <a href="login.html" class="auth-icon" title="로그인">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="board-main">
+        <section id="board-write">
+            <div class="write-header">
+                <h2>포트폴리오 작성</h2>
+                <p class="write-description">당신의 멋진 프로젝트를 공유해주세요</p>
+            </div>
+
+            <form class="write-form">
+                <div class="form-group">
+                    <label for="title">제목 <span class="required">*</span></label>
+                    <input type="text" id="title" name="title" placeholder="프로젝트 제목을 입력하세요" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="thumbnail">썸네일 이미지 URL</label>
+                    <input type="url" id="thumbnail" name="thumbnail" placeholder="https://example.com/image.jpg">
+                    <small class="form-hint">이미지 URL을 입력하세요 (추후 파일 업로드 기능 추가 예정)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">간단한 설명 <span class="required">*</span></label>
+                    <textarea id="description" name="description" rows="3" placeholder="프로젝트에 대한 간단한 설명을 입력하세요 (1-2줄)" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="content">상세 내용 <span class="required">*</span></label>
+                    <textarea id="content" name="content" rows="15" placeholder="프로젝트에 대한 상세한 설명을 입력하세요&#10;&#10;- 프로젝트 소개&#10;- 주요 기능&#10;- 기술 스택&#10;- 개발 과정&#10;- 배운 점 등" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>기술 스택 (태그)</label>
+                    <div class="tag-input-container">
+                        <div class="selected-tags" id="selectedTags">
+                            <!-- 선택된 태그들이 여기에 표시됩니다 -->
+                        </div>
+                        <input type="text" id="tagInput" placeholder="태그를 입력하고 Enter 또는 쉼표를 눌러주세요">
+                    </div>
+                    <small class="form-hint">예: HTML, CSS, JavaScript, Supabase, Vercel 등</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="images">추가 이미지 URL (선택사항)</label>
+                    <input type="url" id="image1" name="image1" placeholder="추가 이미지 URL 1">
+                    <input type="url" id="image2" name="image2" placeholder="추가 이미지 URL 2">
+                    <small class="form-hint">프로젝트 스크린샷 등을 추가할 수 있습니다</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="demoUrl">라이브 데모 URL</label>
+                    <input type="url" id="demoUrl" name="demoUrl" placeholder="https://your-project.vercel.app">
+                </div>
+
+                <div class="form-group">
+                    <label for="githubUrl">GitHub 저장소 URL</label>
+                    <input type="url" id="githubUrl" name="githubUrl" placeholder="https://github.com/username/repository">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="location.href='board.html'">취소</button>
+                    <button type="submit" class="btn-primary">작성 완료</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <button id="scrollToTop" class="scroll-to-top">▲</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
